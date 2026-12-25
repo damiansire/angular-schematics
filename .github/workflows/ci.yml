@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   pull_request:
+  # A new advisory turns the audit gate red without any push: main stayed broken
+  # for months because nothing ran on it. Mondays, 05:23 UTC.
+  schedule:
+    - cron: '23 5 * * 1'
+  workflow_dispatch:
 
 jobs:
   build-test:
