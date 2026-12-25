@@ -50,6 +50,6 @@ In CI, the `release` workflow (`.github/workflows/release.yml`) runs on merge to
 `main` and opens/updates a "Version Packages" PR with the pending bumps and
 changelog. Publishing to npm stays a deliberate, manual step (`npm run
 publish:dist`) — the workflow does **not** auto-publish. To let CI publish, add a
-`publish:` step plus the `NPM_TOKEN` secret. The `ci` workflow runs lint +
+`publish-script:` input plus npm authentication. The `ci` workflow runs lint +
 format check + typecheck + build + tests (Node 18/20/22) on every push to `main`
 and every PR.

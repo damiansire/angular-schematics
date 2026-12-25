@@ -26,7 +26,8 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          # @changesets/cli v3 needs Node ^22.11 || ^24 || >=26.
+          node-version: 22
           cache: npm
           registry-url: https://registry.npmjs.org
       - run: npm ci
@@ -35,10 +36,9 @@ jobs:
       # o si ya no quedan changesets, publica el dist/ a npm.
       # Version-only: Changesets manages the version bump (via its PR); publishing
       # to npm stays a deliberate, manual step (no auto-publish). Re-add a
-      # `publish:` line + NPM_TOKEN when you want CI to publish.
+      # `publish-script:` line plus npm auth when you want CI to publish (since v2
+      # the action no longer turns NPM_TOKEN into an .npmrc).
       - name: Version packages (Changesets)
-        uses: changesets/action@v1
+        uses: changesets/action@v2
         with:
-          version: npm run version
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          version-script: npm run version
