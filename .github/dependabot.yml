@@ -25,6 +25,14 @@ updates:
           - '@angular-devkit/*'
         update-types:
           - major
+      # The two are released for each other: @eslint/js 10 has a peer dependency
+      # on eslint ^10, so on its own it does not install next to eslint 9.
+      eslint-major:
+        patterns:
+          - eslint
+          - '@eslint/js'
+        update-types:
+          - major
       # Without majors: one that cannot be installed yet would hold back the rest.
       dev-dependencies:
         dependency-type: development
