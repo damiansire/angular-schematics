@@ -16,7 +16,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node-version: [18, 20, 22]
+        # The Node lines the Angular 22 devkit supports, per its engines field.
+        node-version: [22, 24, 26]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -37,25 +38,23 @@ jobs:
       - name: Audit de dependencias de producción
         run: npm audit --omit=dev --audit-level=high
 
-  # Node fijo (LTS más reciente): matrixea versiones MAYORES de
-  # @angular-devkit/core y @angular-devkit/schematics para detectar breakage
-  # entre majors del devkit, algo que el matrix de Node arriba no cubre (todas
-  # esas celdas corren contra la versión fija de package.json, ^19.2.7). El
-  # devkit no soporta rangos ">=": se sobreescribe explícitamente con
-  # `npm install ...@$VERSION --no-save` antes de compilar/testear cada
-  # workspace, y solo se corre el gate de tests (lint/format/typecheck ya
-  # corren en build-test contra la versión pineada).
+  # Runs the specs against the older majors of @angular-devkit/core and
+  # @angular-devkit/schematics that the packages still support. build-test only
+  # covers the pinned one (^22.3.2). Node stays on 22, the lowest line the
+  # packages accept, which every major here supports too. The devkit has no
+  # ">=" ranges, so `npm install ...@$VERSION --no-save` overrides it, and only
+  # the tests run (lint, format and typecheck already ran in build-test).
   devkit-compat:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        devkit-version: [17, 18, 19, 20]
+        devkit-version: [17, 18, 19, 20, 21]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
       - run: npm ci
       - name: Sobreescribir @angular-devkit/{core,schematics} a la versión de la matriz

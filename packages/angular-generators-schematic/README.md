@@ -12,6 +12,12 @@ All three emit modern, standalone, signals-first code.
 > **Status: not yet published to npm.** Use the local `npm link` workflow during
 > development (see the sibling package's README for the full link recipe).
 
+## Requirements
+
+- Node `^22.22.3 || ^24.15.0 || >=26.0.0`, the range the Angular 22 devkit supports.
+- Angular CLI 17 to 22. CI runs the specs against each of those devkit majors.
+  On Angular 17, `smart-dumb` needs 17.3 or later: it emits `output()`.
+
 ## Usage
 
 ```bash

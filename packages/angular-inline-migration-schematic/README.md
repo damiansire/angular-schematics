@@ -46,6 +46,11 @@ the devkit discards **every** change, so a half-rewritten `.ts` is never flushed
 The final line reports counters (`N migrados, M salteados, K con error`), so
 "migrated nothing" and "migrated everything" never look alike.
 
+## Requirements
+
+- Node `^22.22.3 || ^24.15.0 || >=26.0.0`, the range the Angular 22 devkit supports.
+- Angular CLI 17 to 22. CI runs the specs against each of those devkit majors.
+
 ## Usage in a Project
 
 > **Status: not yet published to npm.** This package is **not** available via

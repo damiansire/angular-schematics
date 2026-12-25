@@ -23,7 +23,7 @@
   "author": "Damian Sire",
   "license": "MIT",
   "engines": {
-    "node": ">=18"
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
   },
   "sideEffects": false,
   "publishConfig": {
@@ -55,8 +55,8 @@
     "!**/*_spec.*"
   ],
   "dependencies": {
-    "@angular-devkit/core": "^19.2.7",
-    "@angular-devkit/schematics": "^19.2.7"
+    "@angular-devkit/core": "^22.3.2",
+    "@angular-devkit/schematics": "^22.3.2"
   },
   "peerDependencies": {
     "typescript": ">=5.0.0"

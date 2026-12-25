@@ -51,5 +51,5 @@ In CI, the `release` workflow (`.github/workflows/release.yml`) runs on merge to
 changelog. Publishing to npm stays a deliberate, manual step (`npm run
 publish:dist`) — the workflow does **not** auto-publish. To let CI publish, add a
 `publish-script:` input plus npm authentication. The `ci` workflow runs lint +
-format check + typecheck + build + tests (Node 18/20/22) on every push to `main`
-and every PR.
+format check + typecheck + build + tests (Node 22/24/26) on every push to `main`
+and every PR, and the tests again on Angular devkit 17 to 21.
