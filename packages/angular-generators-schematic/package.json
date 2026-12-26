@@ -1,6 +1,6 @@
 {
   "name": "angular-generators-schematic",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A collection of Angular generator schematics: a signals-based store service, a functional HTTP interceptor with retry/error handling, and a paired smart/dumb (container + presentational) component set.",
   "scripts": {
     "build": "tsc -p tsconfig.json && npm run copy-root-files && npm run copy-src-files",
