@@ -50,7 +50,7 @@
   },
   "devDependencies": {
     "@types/jasmine": "~7.0.0",
-    "@types/node": "^18.18.0",
+    "@types/node": "^26.6.12",
     "copyfiles": "^2.4.1",
     "jasmine": "^7.1.0",
     "typescript": "^5.8.3"
