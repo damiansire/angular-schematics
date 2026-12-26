@@ -17,7 +17,7 @@ for (const pkg of packages) {
   const distDir = `packages/${pkg}/dist`;
   const { name, version } = JSON.parse(readFileSync(`${distDir}/package.json`, 'utf8'));
 
-  let onNpm = '';
+  let onNpm;
   try {
     // stderr capturado (no heredado) para poder CLASIFICAR el fallo abajo.
     onNpm = runNpm(['view', `${name}@${version}`, 'version'], {
