@@ -35,6 +35,9 @@ updates:
           - major
       # Without majors: one that cannot be installed yet would hold back the rest.
       dev-dependencies:
+        # Without patterns, this group would win over angular-devkit for a devkit package in devDependencies.
+        patterns:
+          - '*'
         dependency-type: development
         update-types:
           - minor
